@@ -1,3 +1,3 @@
 # Punto de vista de contexto
 
-![Contexto](https://github.com/user-attachments/assets/e084f4f1-cd25-42c8-9170-90afe2f49d1a)
+![ContextDiagram drawio](https://github.com/user-attachments/assets/0ee471b7-e129-441d-a6f5-12f209c1f61b)
