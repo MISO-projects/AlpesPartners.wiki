@@ -12,7 +12,7 @@
 
 ![ContextDiagram drawio](https://github.com/user-attachments/assets/0ee471b7-e129-441d-a6f5-12f209c1f61b)
 
-## Consideraciones de diseño
+## Consideraciones del punto de vista de contexto
 
 La vista de contexto muestra una visión general del sistema, donde se propone un estilo de arquitectura orientada a eventos con microservicios definidos para soportar las capacidades del sistema.
 
@@ -23,3 +23,9 @@ Al mantener microservicios independientes y comunicación asíncrona entre los m
 Cada microservicio puede ser desarrollado, desplegado y mantenido por equipos autónomos, utilizando la tecnología más apropiada para cada caso. De esta forma es posible mejorar la **facilidad de modificación**.
 
 Se han identificado dos tipos de usuarios, los usuarios de marca y los usuarios partners, cada uno con acceso un conjunto de funcionalidades diferenciadas. 
+
+## Puntos de sensibilidad
+TODO
+
+## Puntos de trade-off
+TODO
