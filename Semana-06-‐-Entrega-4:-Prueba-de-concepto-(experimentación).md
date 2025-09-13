@@ -31,3 +31,6 @@ Se implementó una topología de administración de datos **_descentralizada_** 
 
 # Descripción de actividades realizada por cada miembro.
 _**TODO**_
+
+# Plataforma de despliegue
+_**TODO**_
