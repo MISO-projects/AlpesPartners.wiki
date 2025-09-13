@@ -34,7 +34,7 @@ Se utilizan **eventos de integración con carga de estado** para maximizar la au
 Avro provee una definición de esquema estricta, lo que garantiza el "contrato" entre servicios. Además, soporta la evolución de esquemas lo que es crucial para la facilidad de modificación (ej. añadir nuevos campos opcionales sin romper consumidores antiguos).
 
 ## Evolución: Se implementa Event Stream Versioning.
-Justificación: Los esquemas se versionan en su ruta (ej. schema/v1/eventos.py). Esto permite introducir cambios no retrocompatibles en el futuro (una v2) sin afectar a los servicios que aún dependen de la v1, soportando así la disponibilidad durante las migraciones.
+Los esquemas se versionan en su ruta (ej. schema/v1/eventos.py). Esto permite introducir cambios no retrocompatibles en el futuro (una v2) sin afectar a los servicios que aún dependen de la v1, soportando así la disponibilidad durante las migraciones.
 
 ## Topología para la administración de datos.
 Se implementó una topología de administración de datos **_descentralizada_** buscando que cada microservicio (Tracking, Atribución, Comisiones) sea el dueño de su propia base de datos y sea el único que puede escribir en ella. Esta decisión es fundamental para lograr los objetivos del proyecto como _promover la autonomía de los equipos_, reduciendo el acoplamiento y facilitando el trabajo distribuido, _aumentar la resiliencia del sistema_, así un fallo en la base de datos de un servicio no afecta directamente al resto y _permitiendo la flexibilidad tecnológica_, ya que cada servicio puede elegir la base de datos más adecuada para su lógica de negocio (ej. MongoDB, SQL, etc.).
