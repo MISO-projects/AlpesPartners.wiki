@@ -1,6 +1,14 @@
 ## Microservicios implementados 
 
 ### Atribución
+La principal responsabilidad del microservicio Atribución es determinar qué campañas/afiliados merecen el crédito por las conversiones de los usuarios (como compras, vistas, click). Es un servicio estratégico, ya que sus cálculos impactan directamente en el retorno de inversión de las campañas y en las comisiones que se pagan a los afiliados.
+
+#### Responsabilidades Clave
+* Construir el "Viaje" del Usuario: Escucha eventos de interacciones (CLICK, VIEW) del servicio de Tracking y los almacena en su propia base de datos, reconstruyendo el historial completo de puntos de contacto (Touchpoints) de cada usuario en un Journey.
+* Calcular el Valor de Conversión: Cuando recibe un evento de conversión (PURCHASE), utiliza reglas de negocio internas para calcular el valor monetario de dicha conversión.
+* Aplicar Modelos de Atribución: Utiliza un modelo configurable para analizar el Journey del usuario y distribuir el crédito de la conversión entre los Touchpoints responsables.
+* Publicar el Resultado: Emite un evento final y concluyente (ConversionAtribuida, tópico: eventos-atribucion) que notifica al servicio de Comisiones exactamente a qué campaña/afiliado se le atribuyó la conversión y con qué valor, para que este pueda proceder con el cálculo del pago.
+
 #### Modelo de almacenamiento en la capa de datos.
 Se implementó un modelo de almacenamiento **CRUD** para esta Prueba de Concepto (POC).El objetivo principal del servicio de Atribución es mantener el estado actual del "viaje" (Journey) de un usuario, coleccionando sus interacciones (Touchpoints). Un modelo CRUD es la forma más directa de lograr este objetivo para la entrega, permitiendo agregar (Create), leer (Read) y modificar (Update) el Journey de un usuario a medida que llegan nuevos eventos.
 
