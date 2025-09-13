@@ -1,5 +1,6 @@
 ## Microservicios implementados 
-
+### Tracking
+_**TODO**_
 ### Atribución
 La principal responsabilidad del microservicio Atribución es determinar qué campañas/afiliados merecen el crédito por las conversiones de los usuarios (como compras, vistas, click). Es un servicio estratégico, ya que sus cálculos impactan directamente en el retorno de inversión de las campañas y en las comisiones que se pagan a los afiliados.
 
@@ -14,6 +15,8 @@ Se implementó un modelo de almacenamiento **CRUD** para esta Prueba de Concepto
 
 _Aunque Atribución es un candidato ideal para Event Sourcing a futuro (ya que un Journey es una secuencia de eventos), el modelo CRUD es suficiente para validar los escenarios de calidad requeridos en esta fase del proyecto sin añadir complejidad innecesaria._
 
+### Comisión
+**_TODO_**
 # Escenarios de calidad seleccionados.
 <img width="1609" height="1006" alt="image" src="https://github.com/user-attachments/assets/ef009d41-ea77-48ba-b914-7b06aaf0e89b" />
 <img width="1592" height="970" alt="image" src="https://github.com/user-attachments/assets/36720909-77b2-422f-b095-79a7154bec8f" />
