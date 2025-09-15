@@ -105,4 +105,12 @@ Se implementó una topología de administración de datos **_descentralizada_** 
   - Testing: Actualización de colecciones Postman
 
 ## Plataforma de despliegue
-_**TODO**_
+Toda la infraestructura se despliega en un cluster de GKE Autopilot en GCP, en el repositorio del proyecto se puede encontrar la configuración de la infraestructura dentro de la carpeta [k8s](https://github.com/MISO-projects/AlpesPartners/blob/develop/k8s). Se eligió esta plataforma de despliegue por su flexibilidad, capacidad de escalado y familiaridad con la misma.
+
+- Se utiliza un helm chart para la instalación de Pulsar. En el documento [k8s/pulsar.md](https://github.com/MISO-projects/AlpesPartners/blob/develop/k8s/pulsar.md) se puede encontrar más información de cómo se realizó la configuración del cluster de Pulsar.
+
+- Para la base de datos se utiliza MongoDB, que para los fines de esta prueba de concepto es una única instancia compartida por todos los microservicios donde cada uno escribe solo en su propia colección. Esta instancia también es desplegada en un cluster de GKE en GCP. 
+
+- Los microservicios de marketing, tracking, atribucion y comisiones se despliegan en el cluster de GKE en GCP. Estos microservicios se conectan a MongoDB y Pulsar utilizando el DNS interno de Kubernetes, que permite la resolución automática de nombres de servicios dentro del cluster.
+
+- Mediante el uso de scripts auxiliares se permite la construcción de las imágenes de los microservicios y la carga en artifact registry de GCP. Para reducir costos se utilizan scripts que permiten detener y reiniciar los servicios de forma manual.
