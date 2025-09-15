@@ -1,7 +1,33 @@
 ## Microservicios implementados 
-### Tracking
-_**TODO**_
-### Atribución
+
+### 1. Marketing
+La principal responsabilidad del microservicio Marketing es gestionar las campañas publicitarias y coordinar con otros servicios del ecosistema para mantener la coherencia del sistema. Actúa como el centro de control de la estrategia publicitaria, administrando tanto el estado de las campañas como la comunicación de cambios relevantes a otros servicios.
+
+#### Responsabilidades Clave
+* Gestión de Campañas: Administra el ciclo de vida completo de campañas publicitarias con segmentación de audiencia, exponiendo operaciones CRUD a través de su API REST.
+* Coordinación del Ecosistema: Notifica a otros servicios sobre eventos críticos de campañas (creación, activación, desactivación) mediante eventos estructurados, especialmente informando al servicio de Tracking cuando las campañas se activan.
+* Seguimiento de Métricas: Calcula y mantiene métricas de rendimiento en tiempo real (impresiones, clics, conversiones, CTR, CPC) procesando interacciones y emitiendo eventos de métricas actualizadas.
+* Publicación de Estado: Emite eventos de cambios de estado y procesamiento de interacciones a través de múltiples tópicos para mantener informado al ecosistema sobre la actividad publicitaria.
+
+#### Modelo de almacenamiento en la capa de datos
+Se implementó un modelo de almacenamiento CRUD para esta Prueba de Concepto (POC). El objetivo principal del servicio de Marketing es mantener el estado actual de las campañas y sus métricas asociadas. Un modelo CRUD es la aproximación más directa para administrar campañas publicitarias, permitiendo operaciones de gestión y consultas de rendimiento de forma eficiente.
+
+_Aunque Marketing podría beneficiarse de Event Sourcing para auditoría de cambios de campaña, el modelo CRUD es adecuado para los requisitos actuales de gestión de campañas y coordinación con otros servicios sin introducir complejidad adicional innecesaria._
+
+### 2. Tracking
+La principal responsabilidad del microservicio Tracking es capturar todas las interacciones de los usuarios con el contenido web y publicitario, actuando como el punto de entrada fundamental del sistema. Es el primer eslabón en la cadena de procesamiento que alimenta a los demás servicios con datos de interacciones estructurados.
+
+#### Responsabilidades Clave
+* Captura de Interacciones: Registra en tiempo real todas las acciones de los usuarios (CLICK, VIEW, PURCHASE) con información completa sobre identidad, parámetros de seguimiento publicitario y contexto de navegación.
+* Publicación de Eventos: Emite eventos estructurados (InteraccionRegistrada) al ecosistema que notifican sobre nuevas interacciones, alimentando especialmente al servicio de Atribución para análisis de conversiones.
+* Sincronización con Marketing: Escucha eventos de activación de campañas del servicio de Marketing para mantener coherencia del sistema y registrar actividad relacionada con campañas activas.
+
+#### Modelo de almacenamiento en la capa de datos
+Se implementó un modelo de almacenamiento CRUD para esta Prueba de Concepto (POC). El objetivo principal del servicio de Tracking es capturar y almacenar interacciones de usuarios de forma rápida y confiable. Un modelo CRUD proporciona la solución más directa para este escenario de alta frecuencia de escritura, donde cada interacción debe ser persistida inmediatamente.
+
+_Aunque Tracking es un candidato natural para modelos append-only o Event Sourcing debido a la naturaleza inmutable de las interacciones, el modelo CRUD es suficiente para validar los flujos de captura de datos en esta fase del proyecto._
+
+### 3. Atribución
 La principal responsabilidad del microservicio Atribución es determinar qué campañas/afiliados merecen el crédito por las conversiones de los usuarios (como compras, vistas, click). Es un servicio estratégico, ya que sus cálculos impactan directamente en el retorno de inversión de las campañas y en las comisiones que se pagan a los afiliados.
 
 #### Responsabilidades Clave
@@ -10,17 +36,30 @@ La principal responsabilidad del microservicio Atribución es determinar qué ca
 * Aplicar Modelos de Atribución: Utiliza un modelo configurable para analizar el Journey del usuario y distribuir el crédito de la conversión entre los Touchpoints responsables.
 * Publicar el Resultado: Emite un evento final y concluyente (ConversionAtribuida, tópico: eventos-atribucion) que notifica al servicio de Comisiones exactamente a qué campaña/afiliado se le atribuyó la conversión y con qué valor, para que este pueda proceder con el cálculo del pago.
 
-#### Modelo de almacenamiento en la capa de datos.
+#### Modelo de almacenamiento en la capa de datos
 Se implementó un modelo de almacenamiento **CRUD** para esta Prueba de Concepto (POC).El objetivo principal del servicio de Atribución es mantener el estado actual del "viaje" (Journey) de un usuario, coleccionando sus interacciones (Touchpoints). Un modelo CRUD es la forma más directa de lograr este objetivo para la entrega, permitiendo agregar (Create), leer (Read) y modificar (Update) el Journey de un usuario a medida que llegan nuevos eventos.
 
 _Aunque Atribución es un candidato ideal para Event Sourcing a futuro (ya que un Journey es una secuencia de eventos), el modelo CRUD es suficiente para validar los escenarios de calidad requeridos en esta fase del proyecto sin añadir complejidad innecesaria._
 
-### Comisión
-**_TODO_**
+### 4. Comisión
+La principal responsabilidad del microservicio Comisiones es gestionar el cálculo y procesamiento de pagos a afiliados basándose en conversiones exitosamente atribuidas. Es el último eslabón en la cadena de procesamiento y el responsable de la monetización del programa de afiliación, transformando atribuciones en transacciones financieras.
+
+#### Responsabilidades Clave
+* Procesamiento de Conversiones Atribuidas: Escucha eventos del servicio de Atribución para procesar conversiones que han sido exitosamente atribuidas a campañas/afiliados específicos y calcular las comisiones correspondientes.
+* Cálculo Inteligente de Comisiones: Implementa múltiples modelos de comisión (porcentaje, monto fijo, escalonado) con límites configurables, aplicando reglas de negocio según la configuración de cada campaña.
+* Gestión de Estados Financieros: Maneja el ciclo de vida completo de comisiones (RESERVADA, CONFIRMADA, REVERTIDA, CANCELADA) permitiendo control sobre el flujo de pagos.
+* Sistema Anti-Fraude: Evalúa cada conversión contra políticas de detección de fraude configurables que pueden bloquear automáticamente comisiones sospechosas según scores de riesgo.
+* Publicación de Estados: Emite eventos sobre cambios de estado de comisiones y procesamiento de lotes para mantener informados a sistemas externos (ej. sistemas de contabilidad y auditoría).
+
+#### Modelo de almacenamiento en la capa de datos
+Se implementó un modelo de almacenamiento CRUD para esta Prueba de Concepto (POC). El objetivo principal del servicio de Comisiones es mantener el estado financiero actual de cada comisión y facilitar operaciones de consulta para reportes y reconciliación. Un modelo CRUD proporciona la flexibilidad necesaria para actualizar estados de comisión y realizar consultas para auditoría financiera.
+
+_Aunque Comisiones se beneficiaría de Event Sourcing para auditoría completa de transacciones financieras, el modelo CRUD es adecuado para los requisitos actuales de gestión de pagos sin introducir complejidad adicional en esta fase del proyecto._
+
 # Escenarios de calidad seleccionados.
-<img width="1609" height="1006" alt="image" src="https://github.com/user-attachments/assets/ef009d41-ea77-48ba-b914-7b06aaf0e89b" />
-<img width="1592" height="970" alt="image" src="https://github.com/user-attachments/assets/36720909-77b2-422f-b095-79a7154bec8f" />
-<img width="1601" height="964" alt="image" src="https://github.com/user-attachments/assets/470189c7-7129-46c8-b3e7-6ec37b45f988" />
+<img width="100%" alt="image" src="https://github.com/user-attachments/assets/ef009d41-ea77-48ba-b914-7b06aaf0e89b" />
+<img width="100%" alt="image" src="https://github.com/user-attachments/assets/36720909-77b2-422f-b095-79a7154bec8f" />
+<img width="100%" alt="image" src="https://github.com/user-attachments/assets/470189c7-7129-46c8-b3e7-6ec37b45f988" />
 
 
 **Facilidad de Modificación:** Toda la lógica de negocio para calcular el crédito de una conversión está encapsulada en el servicio de atribución. Si se necesita cambiar una regla (ej. "ofrecer una comisión bonus del 5%"), solo se modifica el código de Atribución. Los contratos de comunicación (los schemas de los eventos InteraccionRegistrada y ConversionAtribuida) no cambian, por lo que los servicios de Tracking y Comisiones no se ven afectados.
