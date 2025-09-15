@@ -80,7 +80,29 @@ Se implementó una topología de administración de datos **_descentralizada_** 
 
 
 ## Descripción de actividades realizada por cada miembro.
-_**TODO**_
+#### Romel Palomino
+
+  - Servicio de Comisiones: Desarrollo del microservicio y migración a Flask
+  - Dockerización: Configuración de contenedores para Comisiones
+  - Feature Comisiones: Funcionalidad de cálculo y gestión básica
+
+#### Zamir Narro
+
+  - Servicio de Atribución: Construcción de la estructura base y arquitectura del microservicio
+  - Integración de Eventos: Configuración de la cadena de eventos entre servicios
+  - Arquitectura CQRS: Implementación de patrones de eventos de dominio
+
+#### Andrea Villamizar
+
+  - Refinamiento de Atribución: Mejoras en cálculo de scores de fraude y montos
+  - Integración de Datos: Conexión entre Marketing y Atribución
+  - Testing y Base de Datos: Colecciones Postman y configuración MongoDB
+
+#### Alejandro Peña
+
+  - Infraestructura: Configuración Pulsar, separación de microservicios y Kubernetes para despliegue
+  - Documentación: Diagramas de arquitectura y guías de configuración
+  - Testing: Actualización de colecciones Postman
 
 ## Plataforma de despliegue
 _**TODO**_
