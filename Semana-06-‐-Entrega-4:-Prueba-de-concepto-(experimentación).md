@@ -65,9 +65,10 @@ _Aunque Comisiones se beneficiaría de Event Sourcing para auditoría completa d
 **Facilidad de Modificación:** Toda la lógica de negocio para calcular el crédito de una conversión está encapsulada en el servicio de atribución. Si se necesita cambiar una regla (ej. "ofrecer una comisión bonus del 5%"), solo se modifica el código de Atribución. Los contratos de comunicación (los schemas de los eventos InteraccionRegistrada y ConversionAtribuida) no cambian, por lo que los servicios de Tracking y Comisiones no se ven afectados.
 
 ## Tipos de eventos utilizados (integración o carga de estado)
-_**TODO**_: definición de los esquemas y evolución de los mismos
 
 Se utilizan **eventos de integración con carga de estado** para maximizar la autonomía y el desacoplamiento. El evento que el microservicio de Atribución publica contiene toda la información que el microservicio de Comisiones necesita para hacer su trabajo (ID de campaña, monto atribuido, score de fraude, etc.). De igual manera, el microservicio de atribución recibe del servicio de tracking toda la información requerida para su implementación. Esto evita que los microservicios tengan que hacer una llamada síncrona de vuelta para pedir más datos, haciendo el sistema más resiliente.
+
+![Context-Esc 3 drawio](https://github.com/user-attachments/assets/5ed9957d-0242-4e0a-8bf1-bf5d1ba39a80)
 
 ## Tecnología de Esquema: Avro.
 Avro provee una definición de esquema estricta, lo que garantiza el "contrato" entre servicios. Además, soporta la evolución de esquemas lo que es crucial para la facilidad de modificación (ej. añadir nuevos campos opcionales sin romper consumidores antiguos).
