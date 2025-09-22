@@ -105,12 +105,6 @@ La hipótesis de diseño se cumple. El sistema demostró la capacidad de manejar
 
 Aunque se observó un ligero incremento en el tiempo de respuesta máximo bajo carga (2.34s), el tiempo promedio de 1.36 segundos se mantuvo muy por debajo del umbral aceptable, y un alto porcentaje de las peticiones (87%) cumplió con el objetivo de rendimiento.
 
-Estos resultados validan las decisiones arquitectónicas tomadas:
-
-El patrón CQRS permitió que el comando de creación de campañas se procesara de forma aislada y eficiente, sin interferir con las operaciones de consulta.
-
-La arquitectura con un balanceador de carga y la capacidad de auto-escalado horizontal (simulada con múltiples instancias) demostró ser efectiva para distribuir el alto volumen de peticiones, manteniendo la estabilidad del sistema.
-
 En conclusión, la arquitectura demostró ser resiliente y predecible ante picos súbitos de demanda, cumpliendo con el atributo de calidad de escalabilidad.
 
 
