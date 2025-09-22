@@ -86,7 +86,7 @@ El objetivo de esta prueba fue validar la capacidad del sistema para escalar y p
 #### Metodología
 
 Se realizó una prueba de carga contra el endpoint de creación de campañas. Se enviaron 4,000 peticiones en un periodo de aproximadamente 1 minuto, para simular y validar el objetivo de 4,000 operaciones por minuto. Se monitoreó el rendimiento del sistema y el tiempo de respuesta de cada petición.
-<img width="950" height="533" alt="image" src="https://github.com/user-attachments/assets/e7e61b94-5c9a-4605-b215-2f0fe17eea9b" />
+<img width="100%" alt="image" src="https://github.com/user-attachments/assets/e7e61b94-5c9a-4605-b215-2f0fe17eea9b" />
 
 #### Resultados Cuantitativos
 * Peticiones Totales: 4,000
@@ -96,8 +96,8 @@ Se realizó una prueba de carga contra el endpoint de creación de campañas. Se
 * Tiempo de Respuesta Máximo: 2.34 segundos
 * Cumplimiento del Umbral (< 2 segundos): 87% de las peticiones (3,484 de 4,000) cumplieron con el criterio.
 
-<img width="888" height="410" alt="image" src="https://github.com/user-attachments/assets/c42cf77c-b7dc-4f37-a422-174a07854677" />
-<img width="787" height="409" alt="image" src="https://github.com/user-attachments/assets/619a4d9f-3aab-48ce-81f0-6c3f46e76d27" />
+<img width="100%" alt="image" src="https://github.com/user-attachments/assets/c42cf77c-b7dc-4f37-a422-174a07854677" />
+<img width="100%" alt="image" src="https://github.com/user-attachments/assets/619a4d9f-3aab-48ce-81f0-6c3f46e76d27" />
 
 #### Análisis y Conclusión
 
@@ -120,7 +120,7 @@ La prueba se ejecutó en dos fases para simular el ciclo completo de desconexió
 <img width="857" height="257" alt="image" src="https://github.com/user-attachments/assets/5a2638d8-8351-425c-954b-2e742c3f23d5" />
 
 **Fase 2 (Reconexión del Servicio):** Posteriormente, se restauró el servicio escalando las réplicas de vuelta a uno. Se monitoreó el sistema para observar si los eventos, que debieron ser encolados, eran procesados por el consumidor del servicio recién levantado.
-<img width="1279" height="771" alt="image" src="https://github.com/user-attachments/assets/4d5deb2e-de3b-401d-8373-b9aeda3f7d25" />
+<img width="100%" alt="image" src="https://github.com/user-attachments/assets/4d5deb2e-de3b-401d-8373-b9aeda3f7d25" />
 
 #### Resultados Cuantitativos
 
@@ -129,7 +129,7 @@ La prueba se ejecutó en dos fases para simular el ciclo completo de desconexió
 * Eventos procesados tras la reconexión: 1,000 (100%)
 * Pérdida de eventos: 0%
 
-<img width="990" height="589" alt="image" src="https://github.com/user-attachments/assets/f5e34b80-55e2-4ffc-8f0a-def8f1f55ec0" />
+<img width="100%" alt="image" src="https://github.com/user-attachments/assets/f5e34b80-55e2-4ffc-8f0a-def8f1f55ec0" />
 
 
 #### Análisis y Conclusión
@@ -145,8 +145,8 @@ Validar que una nueva regla de negocio crítica puede ser implementada en el sis
 #### Metodología
 Se implementó una nueva regla de negocio para "ofrecer una comisión bonus". El cambio se realizó exclusivamente en el método calcular_valor_conversion_dinamico dentro de la entidad Journey del microservicio de Atribución. No se realizaron cambios en los schemas de los eventos de integración (InteraccionRegistrada, ConversionAtribuida) ni en el código de los otros servicios. Se verificó que el cambio estuviera contenido al 100% en el Bounded Context de Atribución.
 
-<img width="989" height="1106" alt="image" src="https://github.com/user-attachments/assets/3b7e3d4e-dfe0-44bb-b47c-b46758846614" />
-<img width="700" height="1135" alt="image" src="https://github.com/user-attachments/assets/3d49a857-c514-4a48-a468-dbe8825e1d1e" />
+<img width="100%" alt="image" src="https://github.com/user-attachments/assets/3b7e3d4e-dfe0-44bb-b47c-b46758846614" />
+<img width="100%" alt="image" src="https://github.com/user-attachments/assets/3d49a857-c514-4a48-a468-dbe8825e1d1e" />
 
 
 #### Resultados Cualitativos
