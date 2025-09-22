@@ -74,12 +74,96 @@ La principal responsabilidad del microservicio BFF_web es actuar como Backend fo
 * Dashboard Web: Sirve una interfaz web estática (/static/index.html) que permite visualizar la actividad del sistema en tiempo real, mostrando campañas creadas y activadas.
 
 # Escenarios de calidad seleccionados.
+## Escalabilidad:
 <img width="100%" alt="image" src="https://github.com/user-attachments/assets/ef009d41-ea77-48ba-b914-7b06aaf0e89b" />
+
+### Resultado del escenario
+
+#### Objetivo de la Prueba
+
+El objetivo de esta prueba fue validar la capacidad del sistema para escalar y procesar un alto volumen de operaciones, simulando las condiciones de un evento de alta demanda como el "Black Friday", según lo definido en el escenario de calidad.
+
+#### Metodología
+
+Se realizó una prueba de carga contra el endpoint de creación de campañas. Se enviaron 4,000 peticiones en un periodo de aproximadamente 1 minuto, para simular y validar el objetivo de 4,000 operaciones por minuto. Se monitoreó el rendimiento del sistema y el tiempo de respuesta de cada petición.
+<img width="950" height="533" alt="image" src="https://github.com/user-attachments/assets/e7e61b94-5c9a-4605-b215-2f0fe17eea9b" />
+
+#### Resultados Cuantitativos
+Peticiones Totales: 4,000
+Peticiones Exitosas (procesadas): 4,000 (100%)
+Rendimiento Promedio (Throughput): 62.07 peticiones por segundo
+Tiempo de Respuesta Promedio: 1.36 segundos
+Tiempo de Respuesta Máximo: 2.34 segundos
+Cumplimiento del Umbral (< 2 segundos): 87% de las peticiones (3,484 de 4,000) cumplieron con el criterio.
+
+<img width="888" height="410" alt="image" src="https://github.com/user-attachments/assets/c42cf77c-b7dc-4f37-a422-174a07854677" />
+<img width="787" height="409" alt="image" src="https://github.com/user-attachments/assets/619a4d9f-3aab-48ce-81f0-6c3f46e76d27" />
+
+#### Análisis y Conclusión
+
+La hipótesis de diseño se cumple. El sistema demostró la capacidad de manejar la carga objetivo de 4,000 operaciones por minuto de forma exitosa.
+
+Aunque se observó un ligero incremento en el tiempo de respuesta máximo bajo carga (2.34s), el tiempo promedio de 1.36 segundos se mantuvo muy por debajo del umbral aceptable, y un alto porcentaje de las peticiones (87%) cumplió con el objetivo de rendimiento.
+
+Estos resultados validan las decisiones arquitectónicas tomadas:
+
+El patrón CQRS permitió que el comando de creación de campañas se procesara de forma aislada y eficiente, sin interferir con las operaciones de consulta.
+
+La arquitectura con un balanceador de carga y la capacidad de auto-escalado horizontal (simulada con múltiples instancias) demostró ser efectiva para distribuir el alto volumen de peticiones, manteniendo la estabilidad del sistema.
+
+En conclusión, la arquitectura demostró ser resiliente y predecible ante picos súbitos de demanda, cumpliendo con el atributo de calidad de escalabilidad.
+
+
+## Disponiblidad:
 <img width="100%" alt="image" src="https://github.com/user-attachments/assets/36720909-77b2-422f-b095-79a7154bec8f" />
+
+### Resultado del escenario
+#### Objetivo de la Prueba
+Validar la capacidad del sistema para garantizar cero pérdida de eventos (0% de pérdida) durante una desconexión temporal del TrackingService, como la que ocurriría durante un despliegue, según lo definido en el escenario de calidad.
+
+#### Metodología
+La prueba se ejecutó en dos fases para simular el ciclo completo de desconexión y reconexión:
+**Fase 1 (Desconexión del Servicio):** Se simuló una caída del servicio escalando a cero réplicas el pod del TrackingService. Mientras el servicio estaba desconectado, se enviaron 1,000 peticiones de creación de interacciones al sistema. Se verificó que como era esperado, no se crearon registros en la base de datos durante esta fase, confirmando que el servicio no estaba procesando.
+<img width="857" height="257" alt="image" src="https://github.com/user-attachments/assets/5a2638d8-8351-425c-954b-2e742c3f23d5" />
+
+**Fase 2 (Reconexión del Servicio):** Posteriormente, se restauró el servicio escalando las réplicas de vuelta a uno. Se monitoreó el sistema para observar si los eventos, que debieron ser encolados, eran procesados por el consumidor del servicio recién levantado.
+<img width="1279" height="771" alt="image" src="https://github.com/user-attachments/assets/4d5deb2e-de3b-401d-8373-b9aeda3f7d25" />
+
+#### Resultados Cuantitativos
+
+Eventos enviados durante la desconexión: 1,000
+Registros en BD durante la desconexión: 0 (Comportamiento esperado)
+Eventos procesados tras la reconexión: 1,000 (100%)
+Pérdida de eventos: 0%
+<img width="990" height="589" alt="image" src="https://github.com/user-attachments/assets/f5e34b80-55e2-4ffc-8f0a-def8f1f55ec0" />
+
+
+#### Análisis y Conclusión
+La hipótesis de diseño se cumple. El sistema demostró una resiliencia total ante la desconexión temporal de un servicio, logrando un 0% de pérdida de eventos. La arquitectura asegura la disponibilidad y durabilidad de los datos de entrada, cumpliendo con el atributo de calidad definido.
+
+## Facilidad de modificación:
 <img width="100%" alt="image" src="https://github.com/user-attachments/assets/470189c7-7129-46c8-b3e7-6ec37b45f988" />
 
+### Resultado del escenario
+#### Objetivo de la Prueba
+Validar que una nueva regla de negocio crítica puede ser implementada en el sistema afectando a un único microservicio (AttributionService), sin requerir cambios en los servicios TrackingService o ComissionsService, cumpliendo con el escenario de calidad.
 
-**Facilidad de Modificación:** Toda la lógica de negocio para calcular el crédito de una conversión está encapsulada en el servicio de atribución. Si se necesita cambiar una regla (ej. "ofrecer una comisión bonus del 5%"), solo se modifica el código de Atribución. Los contratos de comunicación (los schemas de los eventos InteraccionRegistrada y ConversionAtribuida) no cambian, por lo que los servicios de Tracking y Comisiones no se ven afectados.
+#### Metodología
+Se implementó una nueva regla de negocio para "ofrecer una comisión bonus". El cambio se realizó exclusivamente en el método calcular_valor_conversion_dinamico dentro de la entidad Journey del microservicio de Atribución. No se realizaron cambios en los schemas de los eventos de integración (InteraccionRegistrada, ConversionAtribuida) ni en el código de los otros servicios. Se verificó que el cambio estuviera contenido al 100% en el Bounded Context de Atribución.
+
+<img width="989" height="1106" alt="image" src="https://github.com/user-attachments/assets/3b7e3d4e-dfe0-44bb-b47c-b46758846614" />
+<img width="700" height="1135" alt="image" src="https://github.com/user-attachments/assets/3d49a857-c514-4a48-a468-dbe8825e1d1e" />
+
+
+#### Resultados Cualitativos
+Esfuerzo de implementación: Bajo. El cambio se localizó en un único método dentro de un solo servicio.
+Impacto en otros servicios: Nulo. No se requirieron modificaciones ni redespliegues en Tracking o Comisiones.
+Contención del cambio: 100% contenido dentro del AttributionService.
+
+#### Análisis y Conclusión
+La hipótesis de diseño se cumple. La arquitectura demostró una alta facilidad de modificación.
+Este resultado valida la decisión de separar las responsabilidades en Bounded Contexts bien definidos. La lógica de cómo se valora y atribuye una conversión está completamente encapsulada en el servicio de Atribución. Al mantener contratos de comunicación estables (los schemas de los eventos), los servicios pueden evolucionar su lógica interna de forma independiente sin afectar a sus colaboradores.
+La arquitectura facilita la adición de nuevas reglas de negocio de forma aislada, cumpliendo con el atributo de calidad de facilidad de modificación.
 
 ## Tipos de eventos utilizados (integración o carga de estado)
 
