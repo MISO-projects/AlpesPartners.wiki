@@ -1,6 +1,10 @@
 ## Video de presentación
 [Enlace](https://drive.google.com/file/d/1W0t3PvGxG5PF5MAuN6rXWmX4PV32hNa4/view?usp=sharing) a showcase del experimento
 
+## Diagramas de arquitectura
+
+[Enlace](https://uniandes-my.sharepoint.com/:p:/g/personal/ja_penat1_uniandes_edu_co/EcCP77OmB15LkOnqHNY7Aw0BtTL_X8YPZMxYspTl24diZw?e=Xgp32Y) a diagramas y decisiones
+
 ## Microservicios implementados 
 
 ### 1. Marketing
