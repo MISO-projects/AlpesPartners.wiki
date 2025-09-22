@@ -88,6 +88,7 @@ Se utilizan **eventos de integración con carga de estado** para maximizar la au
 Para gestionar el registro de los flujos de negocio largos, la arquitectura utiliza el coordinado de saga, que se apoya en una clara distinción entre Comandos y Eventos:
 
 Comandos: El coordinador de saga (localizado en el servicio de Marketing) dirige la transacción enviando Comandos (ej. RevertirComision, RevertirAtribucion, DescartarInteraccion) a cada servicio para ordenar la ejecución de un paso. Un comando es una orden directa.
+
 Eventos con carga de estado: Una vez que un servicio completa la tarea ordenada por un comando, publica un Evento con carga de estado (ej. ComisionRevertida, AtribuciónRevertida, InteraccionamosDescartada) como notificación del hecho ocurrido.
 
 El orquestador se suscribe a estos eventos para confirmar que cada paso fue exitoso antes de enviar el comando para el siguiente paso. Este mismo mecanismo se usa para la consistencia: si un paso falla, el orquestador inicia una cadena de comandos de compensación (ej. RevertirAtribucion) para deshacer las operaciones anteriores.
