@@ -85,11 +85,14 @@ La principal responsabilidad del microservicio BFF_web es actuar como Backend fo
 
 Se utilizan **eventos de integración con carga de estado** para maximizar la autonomía y el desacoplamiento. El evento que el microservicio de Atribución publica contiene toda la información que el microservicio de Comisiones necesita para hacer su trabajo (ID de campaña, monto atribuido, score de fraude, etc.). De igual manera, el microservicio de atribución recibe del servicio de tracking toda la información requerida para su implementación. Esto evita que los microservicios tengan que hacer una llamada síncrona de vuelta para pedir más datos, haciendo el sistema más resiliente.
 
-El flujo de negocio principal se gestiona a través de un orquestador de Sagas, localizado en el servicio de Marketing. Este coordinador se suscribe a los eventos emitidos por los diferentes servicios (AtribuirConversion, ReservarComision, etc.) para tener el registro de todo el flujo.
-Para garantizar la consistencia en caso de fallo, la saga implementa transacciones de compensación. Si un paso falla, por ejemplo, se detecta un fraude, el orquestador inicia una cadena de comandos de reversión (en rojo) como RevertirComision y RevertirAtribucion que deshacen los pasos anteriores, asegurando que el sistema vuelva a un estado consistente.
+Para gestionar el registro de los flujos de negocio largos, la arquitectura utiliza el coordinado de saga, que se apoya en una clara distinción entre Comandos y Eventos:
 
-<img width="1386" height="949" alt="eventosycomandos" src="https://github.com/user-attachments/assets/b2b69a2d-64ff-4b82-835b-68c0902c0bb6" />
+Comandos: El coordinador de saga (localizado en el servicio de Marketing) dirige la transacción enviando Comandos (ej. RevertirComision, RevertirAtribucion, DescartarInteraccion) a cada servicio para ordenar la ejecución de un paso. Un comando es una orden directa.
+Eventos con carga de estado: Una vez que un servicio completa la tarea ordenada por un comando, publica un Evento con carga de estado (ej. ComisionRevertida, AtribuciónRevertida, InteraccionamosDescartada) como notificación del hecho ocurrido.
 
+El orquestador se suscribe a estos eventos para confirmar que cada paso fue exitoso antes de enviar el comando para el siguiente paso. Este mismo mecanismo se usa para la consistencia: si un paso falla, el orquestador inicia una cadena de comandos de compensación (ej. RevertirAtribucion) para deshacer las operaciones anteriores.
+
+![saga drawio](https://github.com/user-attachments/assets/e7038371-b171-49f1-bbbc-215191a6f0e7)
 
 ## Tecnología de Esquema: Avro.
 Avro provee una definición de esquema estricta, lo que garantiza el "contrato" entre servicios. Además, soporta la evolución de esquemas lo que es crucial para la facilidad de modificación (ej. añadir nuevos campos opcionales sin romper consumidores antiguos).
