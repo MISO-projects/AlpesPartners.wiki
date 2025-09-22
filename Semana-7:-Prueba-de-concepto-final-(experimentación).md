@@ -96,6 +96,11 @@ Los esquemas se versionan en su ruta (ej. schema/v1/eventos.py). Esto permite in
 ## Topología para la administración de datos.
 Se implementó una topología de administración de datos **_descentralizada_** buscando que cada microservicio (Tracking, Atribución, Comisiones) sea el dueño de su propia base de datos y sea el único que puede escribir en ella. Esta decisión es fundamental para lograr los objetivos del proyecto como _promover la autonomía de los equipos_, reduciendo el acoplamiento y facilitando el trabajo distribuido, _aumentar la resiliencia del sistema_, así un fallo en la base de datos de un servicio no afecta directamente al resto y _permitiendo la flexibilidad tecnológica_, ya que cada servicio puede elegir la base de datos más adecuada para su lógica de negocio (ej. MongoDB, SQL, etc.).
 
+## Saga
+Los servicios construidos se comunican de forma asíncrona utilizando coreografía, llevando a cabo una transacción larga que inicia en el momento que se realiza una interacción de tipo compra, se atribuye la conversión y se reserva la comisión. Mediante la simulación de un evento de fraude se inicia el proceso de compensación de la saga que consiste en revertir la comisión reservada, revertir la atribución y finalmente descartar las interacciones asociadas al journey. En el siguiente diagrama se observan el flujo completo, ubicando el coordinador de saga en el servicio de marketing:
+
+![saga drawio](https://github.com/user-attachments/assets/e7038371-b171-49f1-bbbc-215191a6f0e7)
+
 
 ## Descripción de actividades realizada por cada miembro.
 
