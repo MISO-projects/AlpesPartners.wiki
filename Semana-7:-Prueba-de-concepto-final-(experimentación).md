@@ -89,12 +89,12 @@ Se realizó una prueba de carga contra el endpoint de creación de campañas. Se
 <img width="950" height="533" alt="image" src="https://github.com/user-attachments/assets/e7e61b94-5c9a-4605-b215-2f0fe17eea9b" />
 
 #### Resultados Cuantitativos
-Peticiones Totales: 4,000
-Peticiones Exitosas (procesadas): 4,000 (100%)
-Rendimiento Promedio (Throughput): 62.07 peticiones por segundo
-Tiempo de Respuesta Promedio: 1.36 segundos
-Tiempo de Respuesta Máximo: 2.34 segundos
-Cumplimiento del Umbral (< 2 segundos): 87% de las peticiones (3,484 de 4,000) cumplieron con el criterio.
+* Peticiones Totales: 4,000
+* Peticiones Exitosas (procesadas): 4,000 (100%)
+* Rendimiento Promedio (Throughput): 62.07 peticiones por segundo
+* Tiempo de Respuesta Promedio: 1.36 segundos
+* Tiempo de Respuesta Máximo: 2.34 segundos
+* Cumplimiento del Umbral (< 2 segundos): 87% de las peticiones (3,484 de 4,000) cumplieron con el criterio.
 
 <img width="888" height="410" alt="image" src="https://github.com/user-attachments/assets/c42cf77c-b7dc-4f37-a422-174a07854677" />
 <img width="787" height="409" alt="image" src="https://github.com/user-attachments/assets/619a4d9f-3aab-48ce-81f0-6c3f46e76d27" />
@@ -102,9 +102,7 @@ Cumplimiento del Umbral (< 2 segundos): 87% de las peticiones (3,484 de 4,000) c
 #### Análisis y Conclusión
 
 La hipótesis de diseño se cumple. El sistema demostró la capacidad de manejar la carga objetivo de 4,000 operaciones por minuto de forma exitosa.
-
 Aunque se observó un ligero incremento en el tiempo de respuesta máximo bajo carga (2.34s), el tiempo promedio de 1.36 segundos se mantuvo muy por debajo del umbral aceptable, y un alto porcentaje de las peticiones (87%) cumplió con el objetivo de rendimiento.
-
 En conclusión, la arquitectura demostró ser resiliente y predecible ante picos súbitos de demanda, cumpliendo con el atributo de calidad de escalabilidad.
 
 
@@ -117,6 +115,7 @@ Validar la capacidad del sistema para garantizar cero pérdida de eventos (0% de
 
 #### Metodología
 La prueba se ejecutó en dos fases para simular el ciclo completo de desconexión y reconexión:
+
 **Fase 1 (Desconexión del Servicio):** Se simuló una caída del servicio escalando a cero réplicas el pod del TrackingService. Mientras el servicio estaba desconectado, se enviaron 1,000 peticiones de creación de interacciones al sistema. Se verificó que como era esperado, no se crearon registros en la base de datos durante esta fase, confirmando que el servicio no estaba procesando.
 <img width="857" height="257" alt="image" src="https://github.com/user-attachments/assets/5a2638d8-8351-425c-954b-2e742c3f23d5" />
 
@@ -125,10 +124,11 @@ La prueba se ejecutó en dos fases para simular el ciclo completo de desconexió
 
 #### Resultados Cuantitativos
 
-Eventos enviados durante la desconexión: 1,000
-Registros en BD durante la desconexión: 0 (Comportamiento esperado)
-Eventos procesados tras la reconexión: 1,000 (100%)
-Pérdida de eventos: 0%
+* Eventos enviados durante la desconexión: 1,000
+* Registros en BD durante la desconexión: 0 (Comportamiento esperado)
+* Eventos procesados tras la reconexión: 1,000 (100%)
+* Pérdida de eventos: 0%
+
 <img width="990" height="589" alt="image" src="https://github.com/user-attachments/assets/f5e34b80-55e2-4ffc-8f0a-def8f1f55ec0" />
 
 
@@ -150,9 +150,9 @@ Se implementó una nueva regla de negocio para "ofrecer una comisión bonus". El
 
 
 #### Resultados Cualitativos
-Esfuerzo de implementación: Bajo. El cambio se localizó en un único método dentro de un solo servicio.
-Impacto en otros servicios: Nulo. No se requirieron modificaciones ni redespliegues en Tracking o Comisiones.
-Contención del cambio: 100% contenido dentro del AttributionService.
+* Esfuerzo de implementación: Bajo. El cambio se localizó en un único método dentro de un solo servicio.
+* Impacto en otros servicios: Nulo. No se requirieron modificaciones ni redespliegues en Tracking o Comisiones.
+* Contención del cambio: 100% contenido dentro del AttributionService.
 
 #### Análisis y Conclusión
 La hipótesis de diseño se cumple. La arquitectura demostró una alta facilidad de modificación.
